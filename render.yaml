@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: wine-inventory
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: king
+      - key: ADMIN_PASSWORD
+        value: 1931
+      - key: PORT
+        value: 10000
+    plan: free
+
